@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Report &middot; software-engineering-default</title>
+<style>
+  :root { --ink:#1c2330; --muted:#5d6878; --line:#e3e7ee; --interviewer:#5b8def; --candidate:#2fa37c; --bad:#c8504f; --warn:#b87f24; --good:#2c7a4b; }
+  * { box-sizing: border-box; }
+  body { margin:0 auto; max-width:960px; padding:32px 24px 48px; color:var(--ink);
+         font:15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  h1 { margin:0 0 4px; font-size:26px; } h2 { margin:36px 0 12px; font-size:18px; }
+  .meta { color:var(--muted); margin:0 0 24px; font-size:13px; }
+  .cards { display:flex; gap:14px; flex-wrap:wrap; }
+  .card { flex:1 1 150px; border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .card .big { font-size:28px; font-weight:650; } .card .label { color:var(--muted); font-size:12px; }
+  .card.primary { border-color:var(--interviewer); }
+  .timeline { position:relative; height:30px; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#f7f8fa; }
+  .timeline .seg { position:absolute; top:0; bottom:0; }
+  .seg.interviewer { background:var(--interviewer); } .seg.candidate { background:var(--candidate); }
+  .legend { color:var(--muted); font-size:12px; }
+  .chip { display:inline-block; width:10px; height:10px; border-radius:2px; margin:0 4px 0 12px; }
+  .chip.interviewer { background:var(--interviewer); } .chip.candidate { background:var(--candidate); }
+  .question { border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 14px; page-break-inside:avoid; }
+  .qhead { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .qnum { font-weight:700; color:var(--muted); } .qtext { margin:0; flex:1 1 300px; font-weight:600; }
+  .score { font-weight:700; font-variant-numeric:tabular-nums; }
+  .score.good { color:var(--good); } .score.mid { color:var(--warn); } .score.low { color:var(--bad); }
+  .badge { font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .badge.low { border-color:var(--warn); color:var(--warn); } .badge.none { border-color:var(--bad); color:var(--bad); }
+  table.dims { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; }
+  table.dims th { text-align:left; color:var(--muted); font-weight:600; padding:6px 8px; border-bottom:1px solid var(--line); }
+  table.dims td { padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.quote { color:var(--muted); font-style:italic; max-width:320px; }
+  .flags li { margin-bottom:6px; } .flags strong { text-transform:capitalize; }
+  .unanswered { color:var(--bad); font-style:italic; }
+  footer { margin-top:40px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:14px; }
+  @media print { body { padding:0; font-size:12px; } .card .big { font-size:20px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Interview Report</h1>
+  <p class="meta">Rubric: software-engineering-default &middot; Generated 2026-06-12T17:31:36+00:00
+     &middot; Role inference: heuristic (confidence 0.95)
+     &middot; Language: en</p>
+</header>
+
+<section class="cards">
+  <div class="card primary">
+    <div class="big">3.62</div>
+    <div class="label">Overall score / 5</div>
+  </div>
+  <div class="card"><div class="big">10/10</div><div class="label">Questions answered</div></div>
+  <div class="card"><div class="big">82%</div><div class="label">Candidate talk share</div></div>
+  <div class="card"><div class="big">13m 05s</div><div class="label">Interview length</div></div>
+</section>
+
+<section>
+  <h2>Speaker timeline</h2>
+  <div class="timeline"><span class="seg interviewer" style="left:0.00%;width:1.11%" title="SPEAKER_00 (interviewer) 0s-9s"></span><span class="seg candidate" style="left:1.22%;width:0.64%" title="SPEAKER_01 (candidate) 10s-15s"></span><span class="seg interviewer" style="left:1.95%;width:2.07%" title="SPEAKER_00 (interviewer) 15s-32s"></span><span class="seg candidate" style="left:4.13%;width:0.26%" title="SPEAKER_01 (candidate) 32s-34s"></span><span class="seg interviewer" style="left:4.49%;width:1.27%" title="SPEAKER_00 (interviewer) 35s-45s"></span><span class="seg candidate" style="left:5.87%;width:11.37%" title="SPEAKER_01 (candidate) 46s-135s"></span><span class="seg interviewer" style="left:17.34%;width:0.53%" title="SPEAKER_00 (interviewer) 136s-140s"></span><span class="seg candidate" style="left:17.98%;width:4.02%" title="SPEAKER_01 (candidate) 141s-173s"></span><span class="seg interviewer" style="left:22.10%;width:0.21%" title="SPEAKER_00 (interviewer) 174s-175s"></span><span class="seg candidate" style="left:22.42%;width:3.83%" title="SPEAKER_01 (candidate) 176s-206s"></span><span class="seg interviewer" style="left:26.35%;width:0.48%" title="SPEAKER_00 (interviewer) 207s-211s"></span><span class="seg candidate" style="left:26.93%;width:8.52%" title="SPEAKER_01 (candidate) 211s-278s"></span><span class="seg interviewer" style="left:35.55%;width:0.58%" title="SPEAKER_00 (interviewer) 279s-284s"></span><span class="seg candidate" style="left:36.24%;width:8.01%" title="SPEAKER_01 (candidate) 285s-347s"></span><span class="seg interviewer" style="left:44.35%;width:0.53%" title="SPEAKER_00 (interviewer) 348s-352s"></span><span class="seg candidate" style="left:44.98%;width:7.91%" title="SPEAKER_01 (candidate) 353s-415s"></span><span class="seg interviewer" style="left:52.99%;width:1.43%" title="SPEAKER_00 (interviewer) 416s-427s"></span><span class="seg candidate" style="left:54.52%;width:12.83%" title="SPEAKER_01 (candidate) 428s-529s"></span><span class="seg interviewer" style="left:67.45%;width:0.53%" title="SPEAKER_00 (interviewer) 530s-534s"></span><span class="seg candidate" style="left:68.09%;width:6.53%" title="SPEAKER_01 (candidate) 535s-586s"></span><span class="seg interviewer" style="left:74.72%;width:1.22%" title="SPEAKER_00 (interviewer) 587s-596s"></span><span class="seg candidate" style="left:76.04%;width:10.58%" title="SPEAKER_01 (candidate) 597s-680s"></span><span class="seg interviewer" style="left:86.72%;width:0.90%" title="SPEAKER_00 (interviewer) 681s-688s"></span><span class="seg candidate" style="left:87.73%;width:1.49%" title="SPEAKER_01 (candidate) 689s-701s"></span><span class="seg interviewer" style="left:89.31%;width:1.11%" title="SPEAKER_00 (interviewer) 701s-710s"></span><span class="seg candidate" style="left:90.53%;width:3.00%" title="SPEAKER_01 (candidate) 711s-735s"></span><span class="seg interviewer" style="left:93.64%;width:3.86%" title="SPEAKER_00 (interviewer) 735s-766s"></span><span class="seg candidate" style="left:97.60%;width:0.37%" title="SPEAKER_01 (candidate) 766s-769s"></span><span class="seg interviewer" style="left:98.07%;width:1.11%" title="SPEAKER_00 (interviewer) 770s-779s"></span><span class="seg candidate" style="left:99.29%;width:0.58%" title="SPEAKER_01 (candidate) 780s-784s"></span></div>
+  <p class="legend"><span class="chip interviewer"></span>Interviewer (SPEAKER_00)
+     <span class="chip candidate"></span>Candidate (SPEAKER_01)</p>
+</section>
+
+<section>
+  <h2>Questions &amp; scored answers</h2>
+  
+  <article class="question">
+    <div class="qhead">
+      <span class="qnum">Q1</span>
+      <p class="qtext">To start, can you walk me through a recent project you&#39;re proud of — ideally one where you owned the backend end to end?</p>
+      
+      <span class="score good">4.12</span>
+      
+      <span class="badge high">high confidence</span>
+    </div>
+    
+    <table class="dims">
+      <tr><th>Dimension</th><th>Score</th><th>Evidence</th><th>Rationale</th></tr>
+      
+      <tr>
+        <td>Clarity</td>
+        <td>4/5</td>
+        <td class="quote">&ldquo;After about four months we were delivering roughly two million webhooks a day, p99 delivery latency stayed under thirty seconds, and missing-webhook tickets dropped by more than ninety percent.&rdquo;</td>
+        <td>Clarity: average sentence length 19 words over 11 sentences.</td>
+      </tr>
+      
+      <tr>
+        <td>Technical depth</td>
+        <td>4/5</td>
+        <td class="quote">&ldquo;After about four months we were delivering roughly two million webhooks a day, p99 delivery latency stayed under thirty seconds, and missing-webhook tickets dropped by more than ninety percent.&rdquo;</td>
+        <td>Technical depth: 3 concrete-detail markers (numbers, causal language) in 209 words.</td>
+      </tr>
+      
+      <tr>
+        <td>Relevance</td>
+        <td>4/5</td>
+        <td class="quote">&ldquo;After about four months we were delivering roughly two million webhooks a day, p99 delivery latency stayed under thirty seconds, and missing-webhook tickets dropped by more than ninety percent.&rdquo;</td>
+        <td>Relevance: shares 5 content words with the question (38%).</td>
+      </tr>
+      
+      <tr>
+        <td>Structure</td>
+        <td>5/5</td>
+        <td class="quote">&ldquo;After about four months we were delivering roughly two million webhooks a day, p99 delivery latency stayed under thirty seconds, and missing-webhook tickets dropped by more than ninety percent.&rdquo;</td>
+        <td>Structure: 4 discourse markers across 11 sentences.</td>
+      </tr>
+      
+    </table>
+    
+    
+  </article>
+  
+  <article class="question">
+    <div class="qhead">
+      <span class="qnum">Q2</span>
+      <p class="qtext">Why Kafka rather than something simpler, like a managed queue?</p>
+      
+      <span class="score mid">3.38</span>
+      
+      <span class="badge high">high confidence</span>
+    </div>
+    
+    <table class="dims">
+      <tr><th>Dimension</th><th>Score</th><th>Evidence</th><th>Rationale</th></tr>
+      
+      <tr>
+        <td>Clarity</td>
+        <td>4/5</td>
+        <td class="quote">&ldquo;When a customer endpoint is down for six hours, we need to re-drive everything from a known offset without asking thirty producers to resend, and a log like Kafka gives us that for free.&rdquo;</td>
+        <td>Clarity: average sentence length 18 words over 8 sentences.</td>
+      </tr>
+      
+      <tr>
+        <td>Technical depth</td>
+        <td>2/5</td>
+        <td class="quote">&ldquo;When a customer endpoint is down for six hours, we need to re-drive everything from a known offset without asking thirty producers to resend, and a log like Kafka gives us that for free.&rdquo;</td>
+        <td>Technical depth: 1 concrete-detail markers (numbers, causal language) in 145 words.</td>
+      </tr>
+      
+      <tr>
+        <td>Relevance</td>
+        <td>5/5</td>
+        <td class="quote">&ldquo;When a customer endpoint is down for six hours, we need to re-drive everything from a known offset without asking thirty producers to resend, and a log like Kafka gives us that for free.&rdquo;</td>
+        <td>Relevance: shares 5 content words with the question (62%).</td>
+      </tr>
+      
+      <tr>
+        <td>Structure</td>
+        <td>3/5</td>
+        <td class="quote">&ldquo;When a customer endpoint is down for six hours, we need to re-drive everything from a known offset without asking thirty producers to resend, and a log like Kafka gives us that for free.&rdquo;</td>
+        <td>Structure: 1 discourse markers across 8 sentences.</td>
+      </tr>
+      
+    </table>
+    <p class="legend">Interviewer interjections during this answer: Right, that makes sense.</p>
+    
+  </article>
+  
+  <article class="question">
+    <div class="qhead">
+      <span class="qnum">Q3</span>
+      <p class="qtext">What failure modes did you have to design around?</p>
+      
+      <span class="score good">4.50</span>
+      
+      <span class="badge high">high confidence</span>
+    </div>
+    
+    <table class="dims">
+      <tr><th>Dimension</th><th>Score</th><th>Evidence</th><th>Rationale</th></tr>
+      
+      <tr>
+        <td>Clarity</td>
+        <td>4/5</td>
+        <td class="quote">&ldquo;Second, poison messages: anything that fails schema validation goes straight to the dead-letter queue with a reason code instead of retrying forever, and the dead-letter queue has its own dashboard, so a bad payload i...&rdquo;</td>
+        <td>Clarity: average sentence length 20 words over 8 sentences.</td>
+      </tr>
+      
+      <tr>
+        <td>Technical depth</td>
+        <td>5/5</td>
+        <td class="quote">&ldquo;Second, poison messages: anything that fails schema validation goes straight to the dead-letter queue with a reason code instead of retrying forever, and the dead-letter queue has its own dashboard, so a bad payload i...&rdquo;</td>
+        <td>Technical depth: 5 concrete-detail markers (numbers, causal language) in 157 words.</td>
+      </tr>
+      
+      <tr>
+        <td>Relevance</td>
+        <td>4/5</td>
+        <td class="quote">&ldquo;Second, poison messages: anything that fails schema validation goes straight to the dead-letter queue with a reason code instead of retrying forever, and the dead-letter queue has its own dashboard, so a bad payload i...&rdquo;</td>
+        <td>Relevance: shares 2 content words with the question (40%).</td>
+      </tr>
+      
+      <tr>
+        <td>Structure</td>
+        <td>5/5</td>
+        <td class="quote">&ldquo;Second, poison messages: anything that fails schema validation goes straight to the dead-letter queue with a reason code instead of retrying forever, and the dead-letter queue has its own dashboard, so a bad payload i...&rdquo;</td>
+        <td>Structure: 3 discourse markers across 8 sentences.</td>
+      </tr>
+      
+    </table>
+    
+    
+  </article>
+  
+  <article class="question">
+    <div class="qhead">
+      <span class="qnum">Q4</span>
+      <p class="qtext">What&#39;s the toughest production bug you&#39;ve ever had to chase down?</p>
+      
+      <span class="score mid">3.25</span>
+      
+      <span class="badge high">high confidence</span>
+    </div>
+    
+    <table class="dims">
+      <tr><th>Dimension</th><th>Score</th><th>Evidence</th><th>Rationale</th></tr>
+      
+      <tr>
+        <td>Clarity</td>
+        <td>4/5</td>
+        <td class="quote">&ldquo;The team kept blaming the morning traffic spike, but traffic rose maybe twenty percent while latency rose fifty-fold, so the shape of the problem didn&#39;t match the explanation, and that mismatch is usually where the re...&rdquo;</td>
+        <td>Clarity: average sentence length 18 words over 8 sentences.</td>
+      </tr>
+      
+      <tr>
+        <td>Technical depth</td>
+        <td>3/5</td>
+        <td class="quote">&ldquo;The team kept blaming the morning traffic spike, but traffic rose maybe twenty percent while latency rose fifty-fold, so the shape of the problem didn&#39;t match the explanation, and that mismatch is usually where the re...&rdquo;</td>
+        <td>Technical depth: 2 concrete-detail markers (numbers, causal language) in 148 words.</td>
+      </tr>
+      
+      <tr>
+        <td>Relevance</td>
+        <td>3/5</td>
+        <td class="quote">&ldquo;The team kept blaming the morning traffic spike, but traffic rose maybe twenty percent while latency rose fifty-fold, so the shape of the problem didn&#39;t match the explanation, and that mismatch is usually where the re...&rdquo;</td>
+        <td>Relevance: shares 2 content words with the question (25%).</td>
+      </tr>
+      
+      <tr>
+        <td>Structure</td>
+        <td>3/5</td>
+        <td class="quote">&ldquo;The team kept blaming the morning traffic spike, but traffic rose maybe twenty percent while latency rose fifty-fold, so the shape of the problem didn&#39;t match the explanation, and that mismatch is usually where the re...&rdquo;</td>
+        <td>Structure: 1 discourse markers across 8 sentences.</td>
+      </tr>
+      
+    </table>
+    
+    
+  </article>
+  
+  <article class="question">
+    <div class="qhead">
+      <span class="qnum">Q5</span>
+      <p class="qtext">How did you actually prove that was the root cause?</p>
+      
+      <span class="score mid">3.88</span>
+      
+      <span class="badge high">high confidence</span>
+    </div>
+    
+    <table class="dims">
+      <tr><th>Dimension</th><th>Score</th><th>Evidence</th><th>Rationale</th></tr>
+      
+      <tr>
+        <td>Clarity</td>
+        <td>3/5</td>
+        <td class="quote">&ldquo;The lasting fix was cultural: pool wait time became a first-class dashboard metric for every service, because we had been flying blind on a resource we exhausted daily, and we measured it from then on.&rdquo;</td>
+        <td>Clarity: average sentence length 24 words over 6 sentences.</td>
+      </tr>
+      
+      <tr>
+        <td>Technical depth</td>
+        <td>4/5</td>
+        <td class="quote">&ldquo;The lasting fix was cultural: pool wait time became a first-class dashboard metric for every service, because we had been flying blind on a resource we exhausted daily, and we measured it from then on.&rdquo;</td>
+        <td>Technical depth: 3 concrete-detail markers (numbers, causal language) in 146 words.</td>
+      </tr>
+      
+      <tr>
+        <td>Relevance</td>
+        <td>4/5</td>
+        <td class="quote">&ldquo;The lasting fix was cultural: pool wait time became a first-class dashboard metric for every service, because we had been flying blind on a resource we exhausted daily, and we measured it from then on.&rdquo;</td>
+        <td>Relevance: shares 2 content words with the question (40%).</td>
+      </tr>
+      
+      <tr>
+        <td>Structure</td>
+        <td>5/5</td>
+        <td class="quote">&ldquo;The lasting fix was cultural: pool wait time became a first-class dashboard metric for every service, because we had been flying blind on a resource we exhausted daily, and we measured it from then on.&rdquo;</td>
+        <td>Structure: 4 discourse markers across 6 sentences.</td>
+      </tr>
+      
+    </table>
+    
+    
+  </article>
+  
+  <article class="question">
+    <div class="qhead">
+      <span class="qnum">Q6</span>
+      <p class="qtext">Suppose you need to build a rate limiting service shared by about forty internal APIs — how would you approach it?</p>
+      
+      <span class="score good">4.25</span>
+      
+      <span class="badge high">high confidence</span>
+    </div>
+    
+    <table class="dims">
+      <tr><th>Dimension</th><th>Score</th><th>Evidence</th><th>Rationale</th></tr>
+      
+      <tr>
+        <td>Clarity</td>
+        <td>3/5</td>
+        <td class="quote">&ldquo;I&#39;d start by pinning down what we&#39;re protecting, so let me state the assumptions I would verify first: call it fifty thousand requests per second across the fleet, per-client limits inside each API, plus a few global ...&rdquo;</td>
+        <td>Clarity: average sentence length 24 words over 10 sentences.</td>
+      </tr>
+      
+      <tr>
+        <td>Technical depth</td>
+        <td>5/5</td>
+        <td class="quote">&ldquo;I&#39;d start by pinning down what we&#39;re protecting, so let me state the assumptions I would verify first: call it fifty thousand requests per second across the fleet, per-client limits inside each API, plus a few global ...&rdquo;</td>
+        <td>Technical depth: 4 concrete-detail markers (numbers, causal language) in 237 words.</td>
+      </tr>
+      
+      <tr>
+        <td>Relevance</td>
+        <td>4/5</td>
+        <td class="quote">&ldquo;I&#39;d start by pinning down what we&#39;re protecting, so let me state the assumptions I would verify first: call it fifty thousand requests per second across the fleet, per-client limits inside each API, plus a few global ...&rdquo;</td>
+        <td>Relevance: shares 5 content words with the question (38%).</td>
+      </tr>
+      
+      <tr>
+        <td>Structure</td>
+        <td>5/5</td>
+        <td class="quote">&ldquo;I&#39;d start by pinning down what we&#39;re protecting, so let me state the assumptions I would verify first: call it fifty thousand requests per second across the fleet, per-client limits inside each API, plus a few global ...&rdquo;</td>
+        <td>Structure: 3 discourse markers across 10 sentences.</td>
+      </tr>
+      
+    </table>
+    
+    
+  </article>
+  
+  <article class="question">
+    <div class="qhead">
+      <span class="qnum">Q7</span>
+      <p class="qtext">How would you handle the central coordination store going down?</p>
+      
+      <span class="score mid">3.75</span>
+      
+      <span class="badge high">high confidence</span>
+    </div>
+    
+    <table class="dims">
+      <tr><th>Dimension</th><th>Score</th><th>Evidence</th><th>Rationale</th></tr>
+      
+      <tr>
+        <td>Clarity</td>
+        <td>4/5</td>
+        <td class="quote">&ldquo;Every limited request gets a header noting stale-config enforcement, which means we can quantify exactly how much traffic was decided under degraded state when we review the incident.&rdquo;</td>
+        <td>Clarity: average sentence length 20 words over 6 sentences.</td>
+      </tr>
+      
+      <tr>
+        <td>Technical depth</td>
+        <td>3/5</td>
+        <td class="quote">&ldquo;Every limited request gets a header noting stale-config enforcement, which means we can quantify exactly how much traffic was decided under degraded state when we review the incident.&rdquo;</td>
+        <td>Technical depth: 2 concrete-detail markers (numbers, causal language) in 120 words.</td>
+      </tr>
+      
+      <tr>
+        <td>Relevance</td>
+        <td>5/5</td>
+        <td class="quote">&ldquo;Every limited request gets a header noting stale-config enforcement, which means we can quantify exactly how much traffic was decided under degraded state when we review the incident.&rdquo;</td>
+        <td>Relevance: shares 5 content words with the question (71%).</td>
+      </tr>
+      
+      <tr>
+        <td>Structure</td>
+        <td>3/5</td>
+        <td class="quote">&ldquo;Every limited request gets a header noting stale-config enforcement, which means we can quantify exactly how much traffic was decided under degraded state when we review the incident.&rdquo;</td>
+        <td>Structure: 1 discourse markers across 6 sentences.</td>
+      </tr>
+      
+    </table>
+    
+    
+  </article>
+  
+  <article class="question">
+    <div class="qhead">
+      <span class="qnum">Q8</span>
+      <p class="qtext">Tell me about a time you disagreed with a teammate on a technical decision — how did it play out?</p>
+      
+      <span class="score mid">3.88</span>
+      
+      <span class="badge high">high confidence</span>
+    </div>
+    
+    <table class="dims">
+      <tr><th>Dimension</th><th>Score</th><th>Evidence</th><th>Rationale</th></tr>
+      
+      <tr>
+        <td>Clarity</td>
+        <td>4/5</td>
+        <td class="quote">&ldquo;So we did the in-place fix first and agreed on a concrete trigger for revisiting the split — the team growing past eight engineers or deploy frequency doubling.&rdquo;</td>
+        <td>Clarity: average sentence length 19 words over 10 sentences.</td>
+      </tr>
+      
+      <tr>
+        <td>Technical depth</td>
+        <td>3/5</td>
+        <td class="quote">&ldquo;So we did the in-place fix first and agreed on a concrete trigger for revisiting the split — the team growing past eight engineers or deploy frequency doubling.&rdquo;</td>
+        <td>Technical depth: 2 concrete-detail markers (numbers, causal language) in 194 words.</td>
+      </tr>
+      
+      <tr>
+        <td>Relevance</td>
+        <td>5/5</td>
+        <td class="quote">&ldquo;So we did the in-place fix first and agreed on a concrete trigger for revisiting the split — the team growing past eight engineers or deploy frequency doubling.&rdquo;</td>
+        <td>Relevance: shares 5 content words with the question (50%).</td>
+      </tr>
+      
+      <tr>
+        <td>Structure</td>
+        <td>4/5</td>
+        <td class="quote">&ldquo;So we did the in-place fix first and agreed on a concrete trigger for revisiting the split — the team growing past eight engineers or deploy frequency doubling.&rdquo;</td>
+        <td>Structure: 2 discourse markers across 10 sentences.</td>
+      </tr>
+      
+    </table>
+    
+    
+  </article>
+  
+  <article class="question">
+    <div class="qhead">
+      <span class="qnum">Q9</span>
+      <p class="qtext">Last one from me: how do you keep your skills sharp, and what&#39;s something you&#39;ve learned recently?</p>
+      
+      <span class="score low">2.12</span>
+      
+      <span class="badge low">low confidence</span>
+    </div>
+    
+    <table class="dims">
+      <tr><th>Dimension</th><th>Score</th><th>Evidence</th><th>Rationale</th></tr>
+      
+      <tr>
+        <td>Clarity</td>
+        <td>5/5</td>
+        <td class="quote">&ldquo;Work has been pretty consuming lately, so I haven&#39;t gone deep on anything genuinely new in months.&rdquo;</td>
+        <td>Clarity: average sentence length 14 words over 2 sentences.</td>
+      </tr>
+      
+      <tr>
+        <td>Technical depth</td>
+        <td>1/5</td>
+        <td class="quote">&ldquo;Work has been pretty consuming lately, so I haven&#39;t gone deep on anything genuinely new in months.&rdquo;</td>
+        <td>Technical depth: 0 concrete-detail markers (numbers, causal language) in 28 words.</td>
+      </tr>
+      
+      <tr>
+        <td>Relevance</td>
+        <td>1/5</td>
+        <td class="quote">&ldquo;Work has been pretty consuming lately, so I haven&#39;t gone deep on anything genuinely new in months.&rdquo;</td>
+        <td>Relevance: shares 0 content words with the question (0%).</td>
+      </tr>
+      
+      <tr>
+        <td>Structure</td>
+        <td>2/5</td>
+        <td class="quote">&ldquo;Work has been pretty consuming lately, so I haven&#39;t gone deep on anything genuinely new in months.&rdquo;</td>
+        <td>Structure: 0 discourse markers across 2 sentences.</td>
+      </tr>
+      
+    </table>
+    
+    
+  </article>
+  
+  <article class="question">
+    <div class="qhead">
+      <span class="qnum">Q10</span>
+      <p class="qtext">We have about five minutes left, so let me flip it around: what questions do you have for me?</p>
+      
+      <span class="score mid">3.12</span>
+      
+      <span class="badge high">high confidence</span>
+    </div>
+    
+    <table class="dims">
+      <tr><th>Dimension</th><th>Score</th><th>Evidence</th><th>Rationale</th></tr>
+      
+      <tr>
+        <td>Clarity</td>
+        <td>4/5</td>
+        <td class="quote">&ldquo;And second, what does on-call actually look like here week to week, because how a team treats its pager tells me a lot about how it treats reliability?&rdquo;</td>
+        <td>Clarity: average sentence length 19 words over 3 sentences.</td>
+      </tr>
+      
+      <tr>
+        <td>Technical depth</td>
+        <td>2/5</td>
+        <td class="quote">&ldquo;And second, what does on-call actually look like here week to week, because how a team treats its pager tells me a lot about how it treats reliability?&rdquo;</td>
+        <td>Technical depth: 1 concrete-detail markers (numbers, causal language) in 56 words.</td>
+      </tr>
+      
+      <tr>
+        <td>Relevance</td>
+        <td>3/5</td>
+        <td class="quote">&ldquo;And second, what does on-call actually look like here week to week, because how a team treats its pager tells me a lot about how it treats reliability?&rdquo;</td>
+        <td>Relevance: shares 2 content words with the question (25%).</td>
+      </tr>
+      
+      <tr>
+        <td>Structure</td>
+        <td>5/5</td>
+        <td class="quote">&ldquo;And second, what does on-call actually look like here week to week, because how a team treats its pager tells me a lot about how it treats reliability?&rdquo;</td>
+        <td>Structure: 3 discourse markers across 3 sentences.</td>
+      </tr>
+      
+    </table>
+    
+    
+  </article>
+  
+</section>
+
+<section>
+  <h2>Red flags</h2>
+  
+  <ul class="flags">
+    
+    <li><strong>low dimension score</strong> (Q2) &mdash; Technical depth scored 2/5 — Technical depth: 1 concrete-detail markers (numbers, causal language) in 145 words.</li>
+    
+    <li><strong>short answer</strong> (Q9) &mdash; Answer is only 28 words; scores carry low confidence.</li>
+    
+    <li><strong>low dimension score</strong> (Q9) &mdash; Technical depth scored 1/5 — Technical depth: 0 concrete-detail markers (numbers, causal language) in 28 words.</li>
+    
+    <li><strong>low dimension score</strong> (Q9) &mdash; Relevance scored 1/5 — Relevance: shares 0 content words with the question (0%).</li>
+    
+    <li><strong>low dimension score</strong> (Q9) &mdash; Structure scored 2/5 — Structure: 0 discourse markers across 2 sentences.</li>
+    
+    <li><strong>low dimension score</strong> (Q10) &mdash; Technical depth scored 2/5 — Technical depth: 1 concrete-detail markers (numbers, causal language) in 56 words.</li>
+    
+  </ul>
+  
+</section>
+
+<footer>
+  Scored against the &ldquo;software-engineering-default&rdquo; rubric &mdash; weights:
+  Clarity 25%, Technical depth 38%, Relevance 25%, Structure 12%.
+  Scores are decision support, not decisions: review the red flags and evidence quotes before acting.
+</footer>
+</body>
+</html>

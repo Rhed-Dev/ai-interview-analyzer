@@ -1,0 +1,44 @@
+# Default rubric for technical interviews.
+# Weights can be any positive numbers — they are normalized to sum to 1.0 at load time.
+name: software-engineering-default
+description: >
+  General-purpose rubric for evaluating spoken answers in software engineering
+  interviews. Each dimension is anchored on observable behaviour so two
+  reviewers (or two models) score the same answer the same way.
+dimensions:
+  - key: clarity
+    label: Clarity
+    weight: 1.0
+    anchors:
+      1: Rambling and hard to follow; the key point never lands.
+      2: Frequently meanders; the listener works hard to extract the point.
+      3: Generally understandable, with occasional digressions or filler.
+      4: Direct and well paced; main points are easy to follow on first listen.
+      5: Crisp, economical delivery; every sentence advances the answer.
+  - key: depth
+    label: Technical depth
+    weight: 1.5
+    anchors:
+      1: Surface-level buzzwords with no mechanism or detail behind them.
+      2: Names tools and outcomes but cannot explain how or why they worked.
+      3: Explains the approach correctly but stays at the design-doc level.
+      4: Concrete mechanisms, numbers, and trade-offs from first-hand work.
+      5: Deep causal reasoning, quantified results, and honest failure analysis.
+  - key: relevance
+    label: Relevance
+    weight: 1.0
+    anchors:
+      1: Does not address the question that was asked.
+      2: Tangential; answers a related but different question.
+      3: Addresses the question after detours or with notable gaps.
+      4: Directly on topic with only minor digressions.
+      5: Precisely scoped to the question, including its implicit constraints.
+  - key: structure
+    label: Structure
+    weight: 0.5
+    anchors:
+      1: Stream of consciousness; no discernible organization.
+      2: Some grouping of ideas but no clear beginning, middle, or end.
+      3: Recognizable arc, though transitions are abrupt or implicit.
+      4: Clearly signposted reasoning with an explicit conclusion.
+      5: Textbook structure — framing, ordered points, crisp summary.

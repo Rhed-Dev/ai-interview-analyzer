@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Report &middot; {{ report.rubric.name }}</title>
+<style>
+  :root { --ink:#1c2330; --muted:#5d6878; --line:#e3e7ee; --interviewer:#5b8def; --candidate:#2fa37c; --bad:#c8504f; --warn:#b87f24; --good:#2c7a4b; }
+  * { box-sizing: border-box; }
+  body { margin:0 auto; max-width:960px; padding:32px 24px 48px; color:var(--ink);
+         font:15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  h1 { margin:0 0 4px; font-size:26px; } h2 { margin:36px 0 12px; font-size:18px; }
+  .meta { color:var(--muted); margin:0 0 24px; font-size:13px; }
+  .cards { display:flex; gap:14px; flex-wrap:wrap; }
+  .card { flex:1 1 150px; border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .card .big { font-size:28px; font-weight:650; } .card .label { color:var(--muted); font-size:12px; }
+  .card.primary { border-color:var(--interviewer); }
+  .timeline { position:relative; height:30px; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#f7f8fa; }
+  .timeline .seg { position:absolute; top:0; bottom:0; }
+  .seg.interviewer { background:var(--interviewer); } .seg.candidate { background:var(--candidate); }
+  .legend { color:var(--muted); font-size:12px; }
+  .chip { display:inline-block; width:10px; height:10px; border-radius:2px; margin:0 4px 0 12px; }
+  .chip.interviewer { background:var(--interviewer); } .chip.candidate { background:var(--candidate); }
+  .question { border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:0 0 14px; page-break-inside:avoid; }
+  .qhead { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .qnum { font-weight:700; color:var(--muted); } .qtext { margin:0; flex:1 1 300px; font-weight:600; }
+  .score { font-weight:700; font-variant-numeric:tabular-nums; }
+  .score.good { color:var(--good); } .score.mid { color:var(--warn); } .score.low { color:var(--bad); }
+  .badge { font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .badge.low { border-color:var(--warn); color:var(--warn); } .badge.none { border-color:var(--bad); color:var(--bad); }
+  table.dims { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; }
+  table.dims th { text-align:left; color:var(--muted); font-weight:600; padding:6px 8px; border-bottom:1px solid var(--line); }
+  table.dims td { padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.quote { color:var(--muted); font-style:italic; max-width:320px; }
+  .flags li { margin-bottom:6px; } .flags strong { text-transform:capitalize; }
+  .unanswered { color:var(--bad); font-style:italic; }
+  footer { margin-top:40px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:14px; }
+  @media print { body { padding:0; font-size:12px; } .card .big { font-size:20px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Interview Report</h1>
+  <p class="meta">Rubric: {{ report.rubric.name }} &middot; Generated {{ report.generated_at }}
+     &middot; Role inference: {{ report.roles.method }} (confidence {{ "%.2f"|format(report.roles.confidence) }})
+     &middot; Language: {{ report.language }}</p>
+</header>
+
+<section class="cards">
+  <div class="card primary">
+    <div class="big">{% if report.overall_score is not none %}{{ "%.2f"|format(report.overall_score) }}{% else %}&mdash;{% endif %}</div>
+    <div class="label">Overall score / 5</div>
+  </div>
+  <div class="card"><div class="big">{{ report.answered_questions }}/{{ report.total_questions }}</div><div class="label">Questions answered</div></div>
+  <div class="card"><div class="big">{{ (report.candidate_talk_ratio * 100) | round | int }}%</div><div class="label">Candidate talk share</div></div>
+  <div class="card"><div class="big">{{ duration_label }}</div><div class="label">Interview length</div></div>
+</section>
+
+<section>
+  <h2>Speaker timeline</h2>
+  <div class="timeline">{% for t in timeline %}<span class="seg {{ t.role }}" style="left:{{ t.left }}%;width:{{ t.width }}%" title="{{ t.title }}"></span>{% endfor %}</div>
+  <p class="legend"><span class="chip interviewer"></span>Interviewer ({{ report.roles.interviewer }})
+     <span class="chip candidate"></span>Candidate ({{ report.roles.candidate }})</p>
+</section>
+
+<section>
+  <h2>Questions &amp; scored answers</h2>
+  {% for q in report.questions %}
+  <article class="question">
+    <div class="qhead">
+      <span class="qnum">Q{{ q.qa.index + 1 }}</span>
+      <p class="qtext">{{ q.qa.question }}</p>
+      {% if q.weighted_score is not none %}
+      <span class="score {{ 'good' if q.weighted_score >= 4 else 'mid' if q.weighted_score >= 3 else 'low' }}">{{ "%.2f"|format(q.weighted_score) }}</span>
+      {% else %}<span class="score low">&mdash;</span>{% endif %}
+      <span class="badge {{ q.confidence }}">{{ q.confidence }} confidence</span>
+    </div>
+    {% if q.evaluation %}
+    <table class="dims">
+      <tr><th>Dimension</th><th>Score</th><th>Evidence</th><th>Rationale</th></tr>
+      {% for s in q.evaluation.scores %}
+      <tr>
+        <td>{{ labels.get(s.dimension, s.dimension) }}</td>
+        <td>{{ s.score }}/5</td>
+        <td class="quote">&ldquo;{{ s.evidence }}&rdquo;</td>
+        <td>{{ s.rationale }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% if q.qa.interjections %}<p class="legend">Interviewer interjections during this answer: {{ q.qa.interjections | join(" / ") }}</p>{% endif %}
+    {% else %}
+    <p class="unanswered">No answer captured for this question.</p>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+
+<section>
+  <h2>Red flags</h2>
+  {% if report.red_flags %}
+  <ul class="flags">
+    {% for f in report.red_flags %}
+    <li><strong>{{ f.kind | replace("_", " ") }}</strong>{% if f.question_index is not none %} (Q{{ f.question_index + 1 }}){% endif %} &mdash; {{ f.detail }}</li>
+    {% endfor %}
+  </ul>
+  {% else %}<p>None detected.</p>{% endif %}
+</section>
+
+<footer>
+  Scored against the &ldquo;{{ report.rubric.name }}&rdquo; rubric &mdash; weights:
+  {% for d in report.rubric.dimensions %}{{ d.label }} {{ (d.weight * 100) | round | int }}%{{ ", " if not loop.last }}{% endfor %}.
+  Scores are decision support, not decisions: review the red flags and evidence quotes before acting.
+</footer>
+</body>
+</html>

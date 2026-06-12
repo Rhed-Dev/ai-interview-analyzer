@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-interview-analyzer"
+version = "0.1.0"
+description = "Turn raw interview recordings into diarized transcripts, rubric-scored answers, and a hiring report."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "John Rhed Atienza", email = "atienza.johnrhed01@gmail.com" }]
+keywords = ["interviews", "transcription", "diarization", "llm", "fastapi"]
+dependencies = [
+    "fastapi==0.115.12",
+    "pydantic==2.11.7",
+    "pydantic-settings==2.9.1",
+    "uvicorn==0.34.0",
+    "jinja2==3.1.6",
+    "pyyaml==6.0.2",
+    "httpx==0.28.1",
+    "python-multipart==0.0.20",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.5",
+    "pytest-asyncio==0.25.3",
+    "ruff==0.11.13",
+    "mypy==1.15.0",
+    "types-PyYAML==6.0.12.20241230",
+]
+# Local CPU/GPU transcription without any API key (heavy: pulls CTranslate2).
+local = ["faster-whisper>=1.1,<2"]
+# Real neural diarization (heavy: pulls torch; needs a Hugging Face token).
+pyannote = ["pyannote.audio>=3.3,<4"]
+
+[project.scripts]
+interview-analyzer = "ai_interview_analyzer.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_interview_analyzer"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "C4"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+pretty = true
+
+[[tool.mypy.overrides]]
+module = ["faster_whisper.*", "pyannote.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

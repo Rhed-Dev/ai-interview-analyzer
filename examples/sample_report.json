@@ -1,0 +1,718 @@
+{
+  "rubric": {
+    "name": "software-engineering-default",
+    "dimensions": [
+      {
+        "key": "clarity",
+        "label": "Clarity",
+        "weight": 0.25
+      },
+      {
+        "key": "depth",
+        "label": "Technical depth",
+        "weight": 0.375
+      },
+      {
+        "key": "relevance",
+        "label": "Relevance",
+        "weight": 0.25
+      },
+      {
+        "key": "structure",
+        "label": "Structure",
+        "weight": 0.125
+      }
+    ]
+  },
+  "generated_at": "2026-06-12T17:31:36+00:00",
+  "language": "en",
+  "duration": 785.28,
+  "roles": {
+    "interviewer": "SPEAKER_00",
+    "candidate": "SPEAKER_01",
+    "method": "heuristic",
+    "confidence": 0.95
+  },
+  "overall_score": 3.62,
+  "total_questions": 10,
+  "answered_questions": 10,
+  "candidate_talk_ratio": 0.825,
+  "questions": [
+    {
+      "qa": {
+        "index": 0,
+        "question": "To start, can you walk me through a recent project you're proud of — ideally one where you owned the backend end to end?",
+        "question_start": 35.28,
+        "question_end": 45.28,
+        "answer_text": "Sure. The project I'm proudest of is the webhook delivery service I built over the past year at Meridian Parcel. We had about thirty internal services publishing shipment events, and every customer integration team was hand-rolling its own HTTP retries against customer endpoints. Deliveries failed silently, nobody owned the problem end to end, and support was drowning in missing-webhook tickets. I pitched a single delivery service that owns the whole path, and I built the backend end to end, from the Kafka consumers to the delivery workers. Producers publish events once, the service fans them out per subscription, signs each payload, and delivers with exponential backoff and a per-endpoint dead-letter queue. First I wrote a short design doc and got the three heaviest producer teams to review it, because the migration path mattered more than the architecture. Then we shipped a thin version behind a feature flag for a single pilot customer, and expanded one cohort at a time. Finally we deleted the old ad-hoc retry code, which felt great. After about four months we were delivering roughly two million webhooks a day, p99 delivery latency stayed under thirty seconds, and missing-webhook tickets dropped by more than ninety percent. The proudest part is that the pager basically went quiet.",
+        "answer_start": 46.08,
+        "answer_end": 135.4,
+        "interjections": []
+      },
+      "evaluation": {
+        "scores": [
+          {
+            "dimension": "clarity",
+            "score": 4,
+            "evidence": "After about four months we were delivering roughly two million webhooks a day, p99 delivery latency stayed under thirty seconds, and missing-webhook tickets dropped by more than ninety percent.",
+            "rationale": "Clarity: average sentence length 19 words over 11 sentences."
+          },
+          {
+            "dimension": "depth",
+            "score": 4,
+            "evidence": "After about four months we were delivering roughly two million webhooks a day, p99 delivery latency stayed under thirty seconds, and missing-webhook tickets dropped by more than ninety percent.",
+            "rationale": "Technical depth: 3 concrete-detail markers (numbers, causal language) in 209 words."
+          },
+          {
+            "dimension": "relevance",
+            "score": 4,
+            "evidence": "After about four months we were delivering roughly two million webhooks a day, p99 delivery latency stayed under thirty seconds, and missing-webhook tickets dropped by more than ninety percent.",
+            "rationale": "Relevance: shares 5 content words with the question (38%)."
+          },
+          {
+            "dimension": "structure",
+            "score": 5,
+            "evidence": "After about four months we were delivering roughly two million webhooks a day, p99 delivery latency stayed under thirty seconds, and missing-webhook tickets dropped by more than ninety percent.",
+            "rationale": "Structure: 4 discourse markers across 11 sentences."
+          }
+        ],
+        "summary": "Deterministic offline evaluation of a 209-word answer across 4 rubric dimensions."
+      },
+      "weighted_score": 4.12,
+      "confidence": "high"
+    },
+    {
+      "qa": {
+        "index": 1,
+        "question": "Why Kafka rather than something simpler, like a managed queue?",
+        "question_start": 136.2,
+        "question_end": 140.37,
+        "answer_text": "Mostly replay. When a customer endpoint is down for six hours, we need to re-drive everything from a known offset without asking thirty producers to resend, and a log like Kafka gives us that for free. We also already ran Kafka for analytics, so the operational cost was sunk. If we had started from nothing, I would probably have picked a managed queue first and accepted weaker replay semantics until the volume justified more. The other reason was ordering. Customers kept seeing a shipment-delivered event arrive before shipment-dispatched, which meant their state machines went backwards. Partitioning the log by shipment id gave us per-shipment ordering with no extra coordination, and that single decision removed a whole class of support tickets. A simpler queue would have forced us to build sequencing on top, and that is exactly the kind of code I never want to own.",
+        "answer_start": 141.17,
+        "answer_end": 206.12,
+        "interjections": [
+          "Right, that makes sense."
+        ]
+      },
+      "evaluation": {
+        "scores": [
+          {
+            "dimension": "clarity",
+            "score": 4,
+            "evidence": "When a customer endpoint is down for six hours, we need to re-drive everything from a known offset without asking thirty producers to resend, and a log like Kafka gives us that for free.",
+            "rationale": "Clarity: average sentence length 18 words over 8 sentences."
+          },
+          {
+            "dimension": "depth",
+            "score": 2,
+            "evidence": "When a customer endpoint is down for six hours, we need to re-drive everything from a known offset without asking thirty producers to resend, and a log like Kafka gives us that for free.",
+            "rationale": "Technical depth: 1 concrete-detail markers (numbers, causal language) in 145 words."
+          },
+          {
+            "dimension": "relevance",
+            "score": 5,
+            "evidence": "When a customer endpoint is down for six hours, we need to re-drive everything from a known offset without asking thirty producers to resend, and a log like Kafka gives us that for free.",
+            "rationale": "Relevance: shares 5 content words with the question (62%)."
+          },
+          {
+            "dimension": "structure",
+            "score": 3,
+            "evidence": "When a customer endpoint is down for six hours, we need to re-drive everything from a known offset without asking thirty producers to resend, and a log like Kafka gives us that for free.",
+            "rationale": "Structure: 1 discourse markers across 8 sentences."
+          }
+        ],
+        "summary": "Deterministic offline evaluation of a 145-word answer across 4 rubric dimensions."
+      },
+      "weighted_score": 3.38,
+      "confidence": "high"
+    },
+    {
+      "qa": {
+        "index": 2,
+        "question": "What failure modes did you have to design around?",
+        "question_start": 206.92,
+        "question_end": 210.67,
+        "answer_text": "The big three failure modes were slow customer endpoints, poison messages, and duplicate delivery. First, slow endpoints: each customer gets an isolated delivery lane with its own token bucket, so one integrator timing out can't starve everyone else's throughput. We sized the buckets from measured response times rather than guessing. Second, poison messages: anything that fails schema validation goes straight to the dead-letter queue with a reason code instead of retrying forever, and the dead-letter queue has its own dashboard, so a bad payload is a five-minute investigation rather than an archaeology dig. Third, duplicates. We promise at-least-once delivery, so receivers have to be idempotent. We put an idempotency key in the signature header, documented the contract, and shipped a small verification library for the four languages our customers actually use. That library turned out to be the highest-leverage thing we built, because it converted an abstract guarantee into something integrators could test against in an afternoon.",
+        "answer_start": 211.47,
+        "answer_end": 278.38,
+        "interjections": []
+      },
+      "evaluation": {
+        "scores": [
+          {
+            "dimension": "clarity",
+            "score": 4,
+            "evidence": "Second, poison messages: anything that fails schema validation goes straight to the dead-letter queue with a reason code instead of retrying forever, and the dead-letter queue has its own dashboard, so a bad payload i...",
+            "rationale": "Clarity: average sentence length 20 words over 8 sentences."
+          },
+          {
+            "dimension": "depth",
+            "score": 5,
+            "evidence": "Second, poison messages: anything that fails schema validation goes straight to the dead-letter queue with a reason code instead of retrying forever, and the dead-letter queue has its own dashboard, so a bad payload i...",
+            "rationale": "Technical depth: 5 concrete-detail markers (numbers, causal language) in 157 words."
+          },
+          {
+            "dimension": "relevance",
+            "score": 4,
+            "evidence": "Second, poison messages: anything that fails schema validation goes straight to the dead-letter queue with a reason code instead of retrying forever, and the dead-letter queue has its own dashboard, so a bad payload i...",
+            "rationale": "Relevance: shares 2 content words with the question (40%)."
+          },
+          {
+            "dimension": "structure",
+            "score": 5,
+            "evidence": "Second, poison messages: anything that fails schema validation goes straight to the dead-letter queue with a reason code instead of retrying forever, and the dead-letter queue has its own dashboard, so a bad payload i...",
+            "rationale": "Structure: 3 discourse markers across 8 sentences."
+          }
+        ],
+        "summary": "Deterministic offline evaluation of a 157-word answer across 4 rubric dimensions."
+      },
+      "weighted_score": 4.5,
+      "confidence": "high"
+    },
+    {
+      "qa": {
+        "index": 3,
+        "question": "What's the toughest production bug you've ever had to chase down?",
+        "question_start": 279.18,
+        "question_end": 283.76,
+        "answer_text": "A connection pool exhaustion at Meridian, before the webhook project. Every morning around nine, our order API browned out for about ten minutes. Latency spiked fifty-fold, then recovered on its own, and no deploy ever lined up with the incident window. The misleading part was that the database looked completely healthy. CPU flat, no slow-query log entries, replication caught up. The team kept blaming the morning traffic spike, but traffic rose maybe twenty percent while latency rose fifty-fold, so the shape of the problem didn't match the explanation, and that mismatch is usually where the real bug hides. It turned out to be a nightly reconciliation job that someone had rescheduled to nine in the morning. It checked out database connections and held them across a slow external billing call instead of releasing them between batches, so for ten minutes the pool was starved and every request queued.",
+        "answer_start": 284.56,
+        "answer_end": 347.47,
+        "interjections": []
+      },
+      "evaluation": {
+        "scores": [
+          {
+            "dimension": "clarity",
+            "score": 4,
+            "evidence": "The team kept blaming the morning traffic spike, but traffic rose maybe twenty percent while latency rose fifty-fold, so the shape of the problem didn't match the explanation, and that mismatch is usually where the re...",
+            "rationale": "Clarity: average sentence length 18 words over 8 sentences."
+          },
+          {
+            "dimension": "depth",
+            "score": 3,
+            "evidence": "The team kept blaming the morning traffic spike, but traffic rose maybe twenty percent while latency rose fifty-fold, so the shape of the problem didn't match the explanation, and that mismatch is usually where the re...",
+            "rationale": "Technical depth: 2 concrete-detail markers (numbers, causal language) in 148 words."
+          },
+          {
+            "dimension": "relevance",
+            "score": 3,
+            "evidence": "The team kept blaming the morning traffic spike, but traffic rose maybe twenty percent while latency rose fifty-fold, so the shape of the problem didn't match the explanation, and that mismatch is usually where the re...",
+            "rationale": "Relevance: shares 2 content words with the question (25%)."
+          },
+          {
+            "dimension": "structure",
+            "score": 3,
+            "evidence": "The team kept blaming the morning traffic spike, but traffic rose maybe twenty percent while latency rose fifty-fold, so the shape of the problem didn't match the explanation, and that mismatch is usually where the re...",
+            "rationale": "Structure: 1 discourse markers across 8 sentences."
+          }
+        ],
+        "summary": "Deterministic offline evaluation of a 148-word answer across 4 rubric dimensions."
+      },
+      "weighted_score": 3.25,
+      "confidence": "high"
+    },
+    {
+      "qa": {
+        "index": 4,
+        "question": "How did you actually prove that was the root cause?",
+        "question_start": 348.27,
+        "question_end": 352.44,
+        "answer_text": "I stopped guessing and went after the root cause directly: I instrumented the pool itself. I added a histogram of connection wait time and a gauge of checked-out connections, deployed it that afternoon, and the next morning the graph was unambiguous. The pool hit its cap at nine sharp, and requests were queueing for connections, not waiting on the database, which proved it beyond argument and ruled out every query-level theory in one chart. Then I correlated the checkout spikes with the job scheduler logs and found the reconciliation job grabbing connections in the same second the pool saturated. The fix was two lines, releasing the connection before the external call. The lasting fix was cultural: pool wait time became a first-class dashboard metric for every service, because we had been flying blind on a resource we exhausted daily, and we measured it from then on.",
+        "answer_start": 353.24,
+        "answer_end": 415.32,
+        "interjections": []
+      },
+      "evaluation": {
+        "scores": [
+          {
+            "dimension": "clarity",
+            "score": 3,
+            "evidence": "The lasting fix was cultural: pool wait time became a first-class dashboard metric for every service, because we had been flying blind on a resource we exhausted daily, and we measured it from then on.",
+            "rationale": "Clarity: average sentence length 24 words over 6 sentences."
+          },
+          {
+            "dimension": "depth",
+            "score": 4,
+            "evidence": "The lasting fix was cultural: pool wait time became a first-class dashboard metric for every service, because we had been flying blind on a resource we exhausted daily, and we measured it from then on.",
+            "rationale": "Technical depth: 3 concrete-detail markers (numbers, causal language) in 146 words."
+          },
+          {
+            "dimension": "relevance",
+            "score": 4,
+            "evidence": "The lasting fix was cultural: pool wait time became a first-class dashboard metric for every service, because we had been flying blind on a resource we exhausted daily, and we measured it from then on.",
+            "rationale": "Relevance: shares 2 content words with the question (40%)."
+          },
+          {
+            "dimension": "structure",
+            "score": 5,
+            "evidence": "The lasting fix was cultural: pool wait time became a first-class dashboard metric for every service, because we had been flying blind on a resource we exhausted daily, and we measured it from then on.",
+            "rationale": "Structure: 4 discourse markers across 6 sentences."
+          }
+        ],
+        "summary": "Deterministic offline evaluation of a 146-word answer across 4 rubric dimensions."
+      },
+      "weighted_score": 3.88,
+      "confidence": "high"
+    },
+    {
+      "qa": {
+        "index": 5,
+        "question": "Suppose you need to build a rate limiting service shared by about forty internal APIs — how would you approach it?",
+        "question_start": 416.12,
+        "question_end": 427.37,
+        "answer_text": "I'd start by pinning down what we're protecting, so let me state the assumptions I would verify first: call it fifty thousand requests per second across the fleet, per-client limits inside each API, plus a few global rate limits protecting shared downstream dependencies like the primary database. First, the shape of the service. My default approach is a library plus a control plane, not a synchronous network hop on every request, because at that volume a remote check adds latency to every call and the limiter becomes your biggest single point of failure. Each API instance enforces limits locally against an in-memory token bucket, and a small central service owns configuration and reconciles counters asynchronously. Then, fairness across instances. If a limit is one thousand requests per second and there are ten instances, each starts with a hundred, but traffic is never that even, so the control plane watches actual consumption and rebalances shares every second or so. That keeps the global rate honest without putting any coordination on the hot path. For the global limits on shared dependencies, I'd accept bounded overshoot instead of synchronous coordination. The counters are eventually consistent, so a burst can briefly exceed the limit by a few percent. That trade-off is right for protecting a database; it would be wrong for billing enforcement, and I'd say so explicitly in the design doc so nobody reuses the limiter for the wrong job.",
+        "answer_start": 428.17,
+        "answer_end": 528.91,
+        "interjections": []
+      },
+      "evaluation": {
+        "scores": [
+          {
+            "dimension": "clarity",
+            "score": 3,
+            "evidence": "I'd start by pinning down what we're protecting, so let me state the assumptions I would verify first: call it fifty thousand requests per second across the fleet, per-client limits inside each API, plus a few global ...",
+            "rationale": "Clarity: average sentence length 24 words over 10 sentences."
+          },
+          {
+            "dimension": "depth",
+            "score": 5,
+            "evidence": "I'd start by pinning down what we're protecting, so let me state the assumptions I would verify first: call it fifty thousand requests per second across the fleet, per-client limits inside each API, plus a few global ...",
+            "rationale": "Technical depth: 4 concrete-detail markers (numbers, causal language) in 237 words."
+          },
+          {
+            "dimension": "relevance",
+            "score": 4,
+            "evidence": "I'd start by pinning down what we're protecting, so let me state the assumptions I would verify first: call it fifty thousand requests per second across the fleet, per-client limits inside each API, plus a few global ...",
+            "rationale": "Relevance: shares 5 content words with the question (38%)."
+          },
+          {
+            "dimension": "structure",
+            "score": 5,
+            "evidence": "I'd start by pinning down what we're protecting, so let me state the assumptions I would verify first: call it fifty thousand requests per second across the fleet, per-client limits inside each API, plus a few global ...",
+            "rationale": "Structure: 3 discourse markers across 10 sentences."
+          }
+        ],
+        "summary": "Deterministic offline evaluation of a 237-word answer across 4 rubric dimensions."
+      },
+      "weighted_score": 4.25,
+      "confidence": "high"
+    },
+    {
+      "qa": {
+        "index": 6,
+        "question": "How would you handle the central coordination store going down?",
+        "question_start": 529.71,
+        "question_end": 533.88,
+        "answer_text": "If the central coordination store goes down, fail open in a degraded mode, and make the degradation visible. Each instance keeps enforcing its last known share from a local snapshot, so protection doesn't vanish, it just stops adapting to traffic shifts. Every limited request gets a header noting stale-config enforcement, which means we can quantify exactly how much traffic was decided under degraded state when we review the incident. The one thing I would never do is fail closed. Rejecting traffic because the limiter's control plane is unhealthy turns a soft dependency into a hard one, and the postmortem for that outage writes itself. The bottleneck you are protecting is downstream; the control plane must never become a second one.",
+        "answer_start": 534.68,
+        "answer_end": 585.94,
+        "interjections": []
+      },
+      "evaluation": {
+        "scores": [
+          {
+            "dimension": "clarity",
+            "score": 4,
+            "evidence": "Every limited request gets a header noting stale-config enforcement, which means we can quantify exactly how much traffic was decided under degraded state when we review the incident.",
+            "rationale": "Clarity: average sentence length 20 words over 6 sentences."
+          },
+          {
+            "dimension": "depth",
+            "score": 3,
+            "evidence": "Every limited request gets a header noting stale-config enforcement, which means we can quantify exactly how much traffic was decided under degraded state when we review the incident.",
+            "rationale": "Technical depth: 2 concrete-detail markers (numbers, causal language) in 120 words."
+          },
+          {
+            "dimension": "relevance",
+            "score": 5,
+            "evidence": "Every limited request gets a header noting stale-config enforcement, which means we can quantify exactly how much traffic was decided under degraded state when we review the incident.",
+            "rationale": "Relevance: shares 5 content words with the question (71%)."
+          },
+          {
+            "dimension": "structure",
+            "score": 3,
+            "evidence": "Every limited request gets a header noting stale-config enforcement, which means we can quantify exactly how much traffic was decided under degraded state when we review the incident.",
+            "rationale": "Structure: 1 discourse markers across 6 sentences."
+          }
+        ],
+        "summary": "Deterministic offline evaluation of a 120-word answer across 4 rubric dimensions."
+      },
+      "weighted_score": 3.75,
+      "confidence": "high"
+    },
+    {
+      "qa": {
+        "index": 7,
+        "question": "Tell me about a time you disagreed with a teammate on a technical decision — how did it play out?",
+        "question_start": 586.74,
+        "question_end": 596.32,
+        "answer_text": "Last year a senior teammate wanted to split our delivery service into three microservices, mostly because the codebase had grown uncomfortable. I disagreed: at our team size, I thought three deployables would cost more in operational overhead than they bought in modularity. The disagreement got tense in review comments, which is exactly the wrong place to resolve anything. What broke the loop was agreeing on the problem before arguing about solutions. We sat down and wrote out the actual pain points: CI had gotten slow, module boundaries were tangled, and deploys felt risky. Then we evaluated both proposals against only that list. Slow CI and tangled boundaries could be fixed in place with enforced package boundaries and test sharding, and only the deploy risk genuinely argued for a split. So we did the in-place fix first and agreed on a concrete trigger for revisiting the split — the team growing past eight engineers or deploy frequency doubling. He still thinks we'll split it eventually, and he might be right, but we both committed to the trigger instead of relitigating it every quarter. We're still close collaborators, which I count as part of the outcome.",
+        "answer_start": 597.12,
+        "answer_end": 680.22,
+        "interjections": []
+      },
+      "evaluation": {
+        "scores": [
+          {
+            "dimension": "clarity",
+            "score": 4,
+            "evidence": "So we did the in-place fix first and agreed on a concrete trigger for revisiting the split — the team growing past eight engineers or deploy frequency doubling.",
+            "rationale": "Clarity: average sentence length 19 words over 10 sentences."
+          },
+          {
+            "dimension": "depth",
+            "score": 3,
+            "evidence": "So we did the in-place fix first and agreed on a concrete trigger for revisiting the split — the team growing past eight engineers or deploy frequency doubling.",
+            "rationale": "Technical depth: 2 concrete-detail markers (numbers, causal language) in 194 words."
+          },
+          {
+            "dimension": "relevance",
+            "score": 5,
+            "evidence": "So we did the in-place fix first and agreed on a concrete trigger for revisiting the split — the team growing past eight engineers or deploy frequency doubling.",
+            "rationale": "Relevance: shares 5 content words with the question (50%)."
+          },
+          {
+            "dimension": "structure",
+            "score": 4,
+            "evidence": "So we did the in-place fix first and agreed on a concrete trigger for revisiting the split — the team growing past eight engineers or deploy frequency doubling.",
+            "rationale": "Structure: 2 discourse markers across 10 sentences."
+          }
+        ],
+        "summary": "Deterministic offline evaluation of a 194-word answer across 4 rubric dimensions."
+      },
+      "weighted_score": 3.88,
+      "confidence": "high"
+    },
+    {
+      "qa": {
+        "index": 8,
+        "question": "Last one from me: how do you keep your skills sharp, and what's something you've learned recently?",
+        "question_start": 681.02,
+        "question_end": 688.1,
+        "answer_text": "Honestly, mostly newsletters and the occasional conference talk during my commute. Work has been pretty consuming lately, so I haven't gone deep on anything genuinely new in months.",
+        "answer_start": 688.9,
+        "answer_end": 700.57,
+        "interjections": []
+      },
+      "evaluation": {
+        "scores": [
+          {
+            "dimension": "clarity",
+            "score": 5,
+            "evidence": "Work has been pretty consuming lately, so I haven't gone deep on anything genuinely new in months.",
+            "rationale": "Clarity: average sentence length 14 words over 2 sentences."
+          },
+          {
+            "dimension": "depth",
+            "score": 1,
+            "evidence": "Work has been pretty consuming lately, so I haven't gone deep on anything genuinely new in months.",
+            "rationale": "Technical depth: 0 concrete-detail markers (numbers, causal language) in 28 words."
+          },
+          {
+            "dimension": "relevance",
+            "score": 1,
+            "evidence": "Work has been pretty consuming lately, so I haven't gone deep on anything genuinely new in months.",
+            "rationale": "Relevance: shares 0 content words with the question (0%)."
+          },
+          {
+            "dimension": "structure",
+            "score": 2,
+            "evidence": "Work has been pretty consuming lately, so I haven't gone deep on anything genuinely new in months.",
+            "rationale": "Structure: 0 discourse markers across 2 sentences."
+          }
+        ],
+        "summary": "Deterministic offline evaluation of a 28-word answer across 4 rubric dimensions."
+      },
+      "weighted_score": 2.12,
+      "confidence": "low"
+    },
+    {
+      "qa": {
+        "index": 9,
+        "question": "We have about five minutes left, so let me flip it around: what questions do you have for me?",
+        "question_start": 701.37,
+        "question_end": 710.12,
+        "answer_text": "Two main questions. First, how does the platform team decide what to build next, and who gets to push back when a product request adds long-term operational burden? And second, what does on-call actually look like here week to week, because how a team treats its pager tells me a lot about how it treats reliability?",
+        "answer_start": 710.92,
+        "answer_end": 734.51,
+        "interjections": []
+      },
+      "evaluation": {
+        "scores": [
+          {
+            "dimension": "clarity",
+            "score": 4,
+            "evidence": "And second, what does on-call actually look like here week to week, because how a team treats its pager tells me a lot about how it treats reliability?",
+            "rationale": "Clarity: average sentence length 19 words over 3 sentences."
+          },
+          {
+            "dimension": "depth",
+            "score": 2,
+            "evidence": "And second, what does on-call actually look like here week to week, because how a team treats its pager tells me a lot about how it treats reliability?",
+            "rationale": "Technical depth: 1 concrete-detail markers (numbers, causal language) in 56 words."
+          },
+          {
+            "dimension": "relevance",
+            "score": 3,
+            "evidence": "And second, what does on-call actually look like here week to week, because how a team treats its pager tells me a lot about how it treats reliability?",
+            "rationale": "Relevance: shares 2 content words with the question (25%)."
+          },
+          {
+            "dimension": "structure",
+            "score": 5,
+            "evidence": "And second, what does on-call actually look like here week to week, because how a team treats its pager tells me a lot about how it treats reliability?",
+            "rationale": "Structure: 3 discourse markers across 3 sentences."
+          }
+        ],
+        "summary": "Deterministic offline evaluation of a 56-word answer across 4 rubric dimensions."
+      },
+      "weighted_score": 3.12,
+      "confidence": "high"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "SPEAKER_00",
+      "role": "interviewer",
+      "start": 0.0,
+      "end": 8.75,
+      "words": 21
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "role": "candidate",
+      "start": 9.55,
+      "end": 14.55,
+      "words": 12
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "role": "interviewer",
+      "start": 15.35,
+      "end": 31.6,
+      "words": 39
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "role": "candidate",
+      "start": 32.4,
+      "end": 34.48,
+      "words": 5
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "role": "interviewer",
+      "start": 35.28,
+      "end": 45.28,
+      "words": 24
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "role": "candidate",
+      "start": 46.08,
+      "end": 135.4,
+      "words": 209
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "role": "interviewer",
+      "start": 136.2,
+      "end": 140.37,
+      "words": 10
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "role": "candidate",
+      "start": 141.17,
+      "end": 172.76,
+      "words": 74
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "role": "interviewer",
+      "start": 173.56,
+      "end": 175.23,
+      "words": 4
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "role": "candidate",
+      "start": 176.03,
+      "end": 206.12,
+      "words": 71
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "role": "interviewer",
+      "start": 206.92,
+      "end": 210.67,
+      "words": 9
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "role": "candidate",
+      "start": 211.47,
+      "end": 278.38,
+      "words": 157
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "role": "interviewer",
+      "start": 279.18,
+      "end": 283.76,
+      "words": 11
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "role": "candidate",
+      "start": 284.56,
+      "end": 347.47,
+      "words": 148
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "role": "interviewer",
+      "start": 348.27,
+      "end": 352.44,
+      "words": 10
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "role": "candidate",
+      "start": 353.24,
+      "end": 415.32,
+      "words": 146
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "role": "interviewer",
+      "start": 416.12,
+      "end": 427.37,
+      "words": 27
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "role": "candidate",
+      "start": 428.17,
+      "end": 528.91,
+      "words": 237
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "role": "interviewer",
+      "start": 529.71,
+      "end": 533.88,
+      "words": 10
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "role": "candidate",
+      "start": 534.68,
+      "end": 585.94,
+      "words": 120
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "role": "interviewer",
+      "start": 586.74,
+      "end": 596.32,
+      "words": 23
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "role": "candidate",
+      "start": 597.12,
+      "end": 680.22,
+      "words": 194
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "role": "interviewer",
+      "start": 681.02,
+      "end": 688.1,
+      "words": 17
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "role": "candidate",
+      "start": 688.9,
+      "end": 700.57,
+      "words": 28
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "role": "interviewer",
+      "start": 701.37,
+      "end": 710.12,
+      "words": 21
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "role": "candidate",
+      "start": 710.92,
+      "end": 734.51,
+      "words": 56
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "role": "interviewer",
+      "start": 735.31,
+      "end": 765.63,
+      "words": 71
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "role": "candidate",
+      "start": 766.43,
+      "end": 769.35,
+      "words": 7
+    },
+    {
+      "speaker": "SPEAKER_00",
+      "role": "interviewer",
+      "start": 770.15,
+      "end": 778.9,
+      "words": 21
+    },
+    {
+      "speaker": "SPEAKER_01",
+      "role": "candidate",
+      "start": 779.7,
+      "end": 784.28,
+      "words": 11
+    }
+  ],
+  "red_flags": [
+    {
+      "kind": "low_dimension_score",
+      "question_index": 1,
+      "detail": "Technical depth scored 2/5 — Technical depth: 1 concrete-detail markers (numbers, causal language) in 145 words."
+    },
+    {
+      "kind": "short_answer",
+      "question_index": 8,
+      "detail": "Answer is only 28 words; scores carry low confidence."
+    },
+    {
+      "kind": "low_dimension_score",
+      "question_index": 8,
+      "detail": "Technical depth scored 1/5 — Technical depth: 0 concrete-detail markers (numbers, causal language) in 28 words."
+    },
+    {
+      "kind": "low_dimension_score",
+      "question_index": 8,
+      "detail": "Relevance scored 1/5 — Relevance: shares 0 content words with the question (0%)."
+    },
+    {
+      "kind": "low_dimension_score",
+      "question_index": 8,
+      "detail": "Structure scored 2/5 — Structure: 0 discourse markers across 2 sentences."
+    },
+    {
+      "kind": "low_dimension_score",
+      "question_index": 9,
+      "detail": "Technical depth scored 2/5 — Technical depth: 1 concrete-detail markers (numbers, causal language) in 56 words."
+    }
+  ]
+}
